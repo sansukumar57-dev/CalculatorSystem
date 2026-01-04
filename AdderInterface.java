@@ -1,5 +1,5 @@
-package Calculator_Ad;
+package OOps.Calculator;
 
-public interface AdderInterface extends CalculatorInterface {
-    public void compute();
+public interface AdderInterface extends CalculatorInterface{
+
 }

@@ -1,18 +1,17 @@
-package Calculator_Ad;
-public class Adder extends  Calculator implements AdderInterface{
-    public  Adder(String calculatorId,UserInterface user) {
+package OOps.Calculator;
 
-        this.setCalculatorId( calculatorId);
-        this.setUser( user);
-    }
-    public  Adder() {
+public class Adder extends Calculator implements AdderInterface {
+
+    public Adder(){}
+    public Adder(String calculatorId){
+
+        this.setCalculatorId(calculatorId);
 
     }
     @Override
-    public void compute(){
-       int result= this.getUser().getNum1()+ this.getUser().getNum2()+this.getUser().getNum3();
-       this.setResult(result);
-       System.out.println("OverRide: " +this.getResult());
+    public int  compute(){
+        return  getUser().getNum1() + getUser().getNum2()+ getUser().getNum3();
     }
+
 
 }

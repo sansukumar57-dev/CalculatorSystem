@@ -1,7 +1,6 @@
-package Calculator_Ad;
+package OOps.Calculator;
 
-
+import java.lang.management.MemoryUsage;
 
 public interface MultiplierInterface extends CalculatorInterface {
-    public void compute();
 }

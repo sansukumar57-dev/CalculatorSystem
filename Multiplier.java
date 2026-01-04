@@ -1,22 +1,17 @@
-package Calculator_Ad;
+package OOps.Calculator;
 
-public class Multiplier extends Calculator implements MultiplierInterface{
-   // private String calculatorId;
+public class Multiplier  extends Calculator implements  MultiplierInterface{
 
-    public Multiplier(){
+
+    public Multiplier(){}
+    public Multiplier(String calculatorId){
+
+        this.setCalculatorId(calculatorId);
 
     }
-    public Multiplier(String calculatorId,UserInterface user){
-        this.setCalculatorId( calculatorId);
-        this.setUser( user);
+    @Override
+    public int  compute(){
+        return  getUser().getNum1() + getUser().getNum2()+ getUser().getNum3();
     }
-
-@Override
-    public void compute(){
-        int result= this.getUser().getNum1()* this.getUser().getNum2()*this.getUser().getNum3();
-        this.setResult(result);
-        System.out.println("Overload: "+this.getResult());
-    }
-
 
 }

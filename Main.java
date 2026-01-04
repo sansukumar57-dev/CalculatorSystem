@@ -1,107 +1,60 @@
-package Calculator_Ad;
+package OOps.Calculator;
 
 import java.math.BigInteger;
 import java.util.Scanner;
 
 public class Main {
-   public static void main(String[] args) {
-       Scanner sc=new Scanner(System.in);
-       int[] num=new int[3];
-     //       User user2=new User();
-       System.out.println("==============================User1================================================");
-       System.out.println("Enter the value 1");
-       num[0]=new BigInteger(sc.nextLine()).intValue();
-       System.out.println("Enter the value 2");
-       num[1]=new BigInteger(sc.nextLine()).intValue();
-       System.out.println("Enter the value 3");
-       num[2]=new BigInteger(sc.nextLine()).intValue();
-       System.out.println("Enter the Calculator Type");
-       String calculatorType=sc.nextLine();
-       UserInterface user1=new User(num[0],num[1],num[2],calculatorType);
-      Calculator calculator;
-
-       if(user1.getCalculatorType().equals("Adder")){
-           Calculator adder= new Adder("A1",user1);
-           Calculator[] array= user1.getNumArray();
-           array[0]= adder;
-           // adder.setUser();
-           user1.getNumArray();
-           adder.compute();
-           int cal;
-           System.out.print("OverLoad: ");
-           System.out.print(adder.calculate(num[0])+" ");
-           System.out.print(adder.calculate(num[0],num[1])+" ");
-           System.out.print( adder.calculate(num[0],num[1],num[2]));
+    public static void main(String [] args){
+        Scanner sc= new Scanner(System.in);
+        BigInteger num1,num2,num3;
+        System.out.println("Enter the num1:");
+        num1=new BigInteger(sc.nextLine());
+        int n1= num1.intValue();
+        System.out.println("Enter the num1:");
+         num2=new BigInteger(sc.nextLine());
+        int n2= num2.intValue();
+        System.out.println("Enter the num1:");
+        num3=new BigInteger(sc.nextLine());
+        int n3= num3.intValue();
+        System.out.println("Enter the Adder/Multiplier");
+        String type= sc.nextLine();
+        CalculatorInterface calculator =new Calculator();
 
 
-       }
-       if(user1.getCalculatorType().equals("Multiplier")){
-           Calculator multiplier= new Multiplier("A2",user1);
-           Calculator[] array= user1.getNumArray();
-           array[1]=multiplier;
-           // adder.setUser();
-           user1.getNumArray();
-           multiplier.compute();
-           int cal;
-           System.out.print("OverLoad: ");
-           System.out.print(multiplier.calculate(num[0])+" ");
-           System.out.print(multiplier.calculate(num[0],num[1])+" ");
-           System.out.println( multiplier.calculate(num[0],num[1],num[2]));
-       }
-
-       System.out.println();
-
-
-       System.out.println("==========user2============");
-       System.out.println("Enter the value 1");
-       num[0]=new BigInteger(sc.nextLine()).intValue();
-       System.out.println("Enter the value 2");
-       num[1]=new BigInteger(sc.nextLine()).intValue();
-       System.out.println("Enter the value 3");
-       num[2]=new BigInteger(sc.nextLine()).intValue();
-       System.out.println("Enter the Calculator Type");
-       String calculatorType2=sc.nextLine();
-       UserInterface user2=new User(num[0],num[1],num[2],calculatorType2);
-
-       if(user2.getCalculatorType().equals("Adder")){
-           Calculator adder= new Adder("A1",user1);
-           Calculator[] array= user2.getNumArray();
-           array[0]= adder;
-           // adder.setUser();
-           user2.getNumArray();
-           adder.compute();
-           int cal;
-           System.out.print("OverLoad: ");
-           System.out.print(adder.calculate(num[0])+" ");
-           System.out.print(adder.calculate(num[0],num[1])+" ");
-           System.out.print( adder.calculate(num[0],num[1],num[2]));
+        UserInterface user = new User(n1,n2,n3,type);
+        if(user.getCalculatorType().equals("Adder")){
+            CalculatorInterface adder= new Adder("Ad1");
+            CalculatorInterface[] array= user.getCalculatorInterfaces();
+            array[0]=adder;
+            array[0].getResult();
+            array[0].getUser();
+//            adder.setNum1(user.getNum1());
+//            adder.setNum2(user.getNum2());
+//            adder.setNum3(user.getNum3());
+            adder.setUser(user);
+           // user.setAdder(adder);
+            System.out.println("Override "+array[0].compute());
+            System.out.print("OverLoad");
+            System.out.print(" "+array[0].calculate(n1));
+            System.out.print(" "+array[0].calculate(n1,n2));
+            System.out.print(" "+array[0].calculate(n1,n2,n3));
+        }
+        else{
+            CalculatorInterface multiplier= new Multiplier("Mul1");
+            CalculatorInterface[] array= user.getCalculatorInterfaces();
+            array[1]=multiplier;
+            array[1].getResult();
+            array[1].getUser();
+            multiplier.setUser(user);
+            System.out.println("Override "+array[1].compute());
+            System.out.print("Overload");
+            System.out.print(" "+array[1].calculate(n1));
+            System.out.print(" "+array[1].calculate(n1,n2));
+            System.out.print(" "+array[1].calculate(n1,n2,n3));
 
 
-       }
-       if(user2.getCalculatorType().equals("Multiplier")){
-           Calculator multiplier= new Multiplier("A2",user1);
-           Calculator[] array= user1.getNumArray();
-           array[1]=multiplier;
-           // adder.setUser();
-           user1.getNumArray();
-           multiplier.compute();
-           int cal;
-           System.out.print("OverLoad: ");
-           System.out.print(multiplier.calculate(num[0])+" ");
-           System.out.print(multiplier.calculate(num[0],num[1])+" ");
-           System.out.print( multiplier.calculate(num[0],num[1],num[2]));
-       }
+        }
 
 
-
-
-
-
-
-
-
-
-
-
-   }
+    }
 }

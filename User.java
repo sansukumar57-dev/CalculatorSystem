@@ -1,24 +1,26 @@
-package Calculator_Ad;
+package OOps.Calculator;
 
-public class User implements UserInterface{
-private int  num1, num2, num3;
+public class User implements   UserInterface {
+    private int num1, num2, num3;
 private String calculatorType;
-//private int calculatorId;
-private int result;
-private AdderInterface adder;
-private MultiplierInterface multiplier;
-private Calculator [] numArray=new Calculator[3];
+//private int calculatorId, result;
+//private CalculatorInterface adder;
+//private CalculatorInterface multiplier;
 
-public User(int num1, int num2, int num3, String calculatorType) {
-    //this.num1 = num1;
-   this.setNum1(num1);
-   // this.num2 = num2;
-   this.setNum2(num2);
-//this.num3 = num3;
-   this. setNum3(num3);
-    this.setCalculatorType(calculatorType);
- //   this.calculatorType = calculatorType;
+private CalculatorInterface[] calculatorInterfaces= new CalculatorInterface[2];
+
+
+    public User() {
+
     }
+    public User(int num1,int  num2,int num3,String calculatorType) {
+
+        this.num1 = num1;
+        this.num2 = num2;
+        this.num3 = num3;
+        this.calculatorType = calculatorType;
+    }
+
 
     public int getNum1() {
         return num1;
@@ -52,59 +54,27 @@ public User(int num1, int num2, int num3, String calculatorType) {
         this.calculatorType = calculatorType;
     }
 
-//    public int getCalculatorId() {
-//        return calculatorId;
+//    public CalculatorInterface getAdder() {
+//        return adder;
 //    }
 //
-//    public void setCalculatorId(int calculatorId) {
-//        this.calculatorId = calculatorId;
+//    public void setAdder(CalculatorInterface adder) {
+//        this.adder = adder;
 //    }
 //
-   public int getResult() {
-        return result;
-    }
-//
-    public void setResult(int result) {
-        this.result = result;
-   }
-
-//    public Adder[] getNumArray() {
-//        return numArray;
+//    public CalculatorInterface getMultiplier() {
+//        return multiplier;
 //    }
 //
-//    public void setNumArray(Adder[] numArray) {
-//        this.numArray = numArray;
+//    public void setMultiplier(CalculatorInterface multiplier) {
+//        this.multiplier = multiplier;
 //    }
 
-//    public int[] getNumArray() {
-//        return numArray;
-//    }
-//
-//    public void setNumArray(int[] numArray) {
-//        this.numArray = numArray;
-//    }
-
-    public AdderInterface getAdder() {
-        return adder;
+    public CalculatorInterface[] getCalculatorInterfaces() {
+        return calculatorInterfaces;
     }
 
-    public void setAdder(AdderInterface adder) {
-        this.adder = adder;
-    }
-
-    public MultiplierInterface getMultiplier() {
-        return multiplier;
-    }
-
-    public void setMultiplier(MultiplierInterface multiplier) {
-        this.multiplier = multiplier;
-    }
-
-    public Calculator[] getNumArray() {
-        return numArray;
-    }
-
-    public void setNumArray(Calculator[] numArray) {
-        this.numArray = numArray;
+    public void setCalculatorInterfaces(CalculatorInterface[] calculatorInterfaces) {
+        this.calculatorInterfaces = calculatorInterfaces;
     }
 }
